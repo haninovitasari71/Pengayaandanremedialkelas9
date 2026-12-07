@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Remedial & Pengayaan Matematika</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #10b981;
+            --secondary-hover: #059669;
+            --warning: #f59e0b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            padding: 32px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+        }
+
+        .grid-materi {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card-btn {
+            background: #f1f5f9;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 24px 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .card-btn:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+            transform: translateY(-3px);
+        }
+
+        .asas-section {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            margin-top: 10px;
+        }
+
+        .asas-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            transition: background 0.2s;
+            display: inline-block;
+        }
+
+        .btn-remedial {
+            background-color: var(--warning);
+        }
+        .btn-remedial:hover {
+            background-color: #d97706;
+        }
+
+        .btn-pengayaan {
+            background-color: var(--secondary);
+        }
+        .btn-pengayaan:hover {
+            background-color: var(--secondary-hover);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-back {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid #cbd5e1;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            padding: 10px 16px;
+        }
+        .btn-back:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .input-group {
+            margin-top: 20px;
+            text-align: left;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .alert-box {
+            margin-top: 15px;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .alert-success {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .alert-warning {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Portal Belajar Matematika</h1>
+        <p id="subtitle">Silakan pilih materi pembelajaran di bawah ini</p>
+    </header>
+
+    <!-- STEP 1: PILIH MATERI -->
+    <div id="step-materi">
+        <div class="grid-materi">
+            <button class="card-btn" onclick="pilihMateri('aljabar')">📐 Aljabar</button>
+            <button class="card-btn" onclick="pilihMateri('bangunruang')">🧊 Bangun Ruang</button>
+            <button class="card-btn" onclick="pilihMateri('lingkaran')">⭕ Lingkaran</button>
+            <button class="card-btn" onclick="pilihMateri('transformasi')">🔄 Transformasi</button>
+        </div>
+
+        <!-- MENU KHUSUS ASAS -->
+        <div class="asas-section">
+            <div class="asas-title">Asesmen Sumatif Akhir Semester (ASAS)</div>
+            <div class="grid-materi" style="margin-bottom: 0;">
+                <a href="https://haninovitasari71.github.io/remedialasasmtkkelas9/" class="btn btn-remedial">Remedial ASAS</a>
+                <a href="https://haninovitasari71.github.io/pengayaanasasmtk/" class="btn btn-pengayaan">Pengayaan ASAS</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 2: PILIH REMEDIAL ATAU PENGAYAAN -->
+    <div id="step-pilihan" class="hidden">
+        <h2 id="judul-materi-terpilih" style="margin-bottom: 10px;">Materi</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Pilih program yang sesuai dengan hasil belajarmu:</p>
+        
+        <div class="btn-group">
+            <button class="btn btn-remedial" onclick="pilihRemedial()">📝 Remedial (Nilai &lt; 80)</button>
+            <a id="link-pengayaan" href="#" class="btn btn-pengayaan">🚀 Pengayaan (Nilai ≥ 80)</a>
+        </div>
+
+        <button class="btn btn-back" onclick="kembaliKeAwal()">← Kembali ke Daftar Materi</button>
+    </div>
+
+    <!-- STEP 3: ALUR REMEDIAL 1 & REMEDIAL 2 -->
+    <div id="step-remedial" class="hidden">
+        <h2 id="judul-remedial" style="margin-bottom: 10px;">Program Remedial</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Apakah kamu sudah pernah mengerjakan <strong>Remedial 1</strong> pada materi ini?</p>
+
+        <div class="btn-group">
+            <a id="link-remedial-1" href="#" class="btn btn-primary">Belum, Masuk ke Remedial 1</a>
+            <button class="btn btn-remedial" onclick="tampilkanInputNilai()">Sudah Mengerjakan Remedial 1</button>
+        </div>
+
+        <!-- FORM CEK NILAI REMEDIAL 1 -->
+        <div id="form-cek-nilai" class="input-group hidden">
+            <label for="input-nilai">Masukkan nilai hasil Remedial 1 kamu (0 - 100):</label>
+            <input type="number" id="input-nilai" min="0" max="100" placeholder="Contoh: 75">
+            <button class="btn btn-primary" style="width: 100%;" onclick="cekNilai()">Cek Lanjutan Remedial</button>
+            
+            <div id="hasil-cek" class="hidden"></div>
+        </div>
+
+        <button class="btn btn-back" onclick="kembaliKePilihan()">← Kembali</button>
+    </div>
+</div>
+
+<script>
+    // Database seluruh link berdasarkan materi
+    const dataMateri = {
+        aljabar: {
+            nama: "Aljabar",
+            rem1: "https://haninovitasari71.github.io/remedialaljabar1/",
+            rem2: "https://haninovitasari71.github.io/remedialaljabar2/",
+            pengayaan: "https://haninovitasari71.github.io/pengayaanaljabar/"
+        },
+        bangunruang: {
+            nama: "Bangun Ruang",
+            rem1: "https://haninovitasari71.github.io/remedialbangunruang1/",
+            rem2: "https://haninovitasari71.github.io/remedialbangunruang2/",
+            pengayaan: "https://haninovitasari71.github.io/pengayaanbangunruang/"
+        },
+        lingkaran: {
+            nama: "Lingkaran",
+            rem1: "https://haninovitasari71.github.io/remediallingkaran1/",
+            rem2: "https://haninovitasari71.github.io/remediallingkaran2/",
+            pengayaan: "https://haninovitasari71.github.io/pengayaanlingkaran/"
+        },
+        transformasi: {
+            nama: "Transformasi",
+            rem1: "https://haninovitasari71.github.io/remedialtransformasi1/",
+            rem2: "https://haninovitasari71.github.io/remedialtransformasi2/",
+            pengayaan: "https://haninovitasari71.github.io/pengayaantransformasi/"
+        }
+    };
+
+    let materiAktif = null;
+
+    function pilihMateri(kode) {
+        materiAktif = dataMateri[kode];
+        
+        // Update teks & link
+        document.getElementById("judul-materi-terpilih").innerText = "Materi: " + materiAktif.nama;
+        document.getElementById("link-pengayaan").href = materiAktif.pengayaan;
+        document.getElementById("subtitle").innerText = "Pilih jenis kegiatan belajar";
+
+        // Pindah tampilan
+        document.getElementById("step-materi").classList.add("hidden");
+        document.getElementById("step-pilihan").classList.remove("hidden");
+    }
+
+    function pilihRemedial() {
+        document.getElementById("judul-remedial").innerText = "Remedial " + materiAktif.nama;
+        document.getElementById("link-remedial-1").href = materiAktif.rem1;
+        document.getElementById("subtitle").innerText = "Pengecekan tahap remedial";
+
+        // Reset form nilai
+        document.getElementById("form-cek-nilai").classList.add("hidden");
+        document.getElementById("hasil-cek").classList.add("hidden");
+        document.getElementById("input-nilai").value = "";
+
+        // Pindah tampilan
+        document.getElementById("step-pilihan").classList.add("hidden");
+        document.getElementById("step-remedial").classList.remove("hidden");
+    }
+
+    function tampilkanInputNilai() {
+        document.getElementById("form-cek-nilai").classList.remove("hidden");
+    }
+
+    function cekNilai() {
+        const nilaiInput = document.getElementById("input-nilai").value;
+        const hasilDiv = document.getElementById("hasil-cek");
+        
+        if (nilaiInput === "" || nilaiInput < 0 || nilaiInput > 100) {
+            alert("Harap masukkan nilai yang valid antara 0 sampai 100.");
+            return;
+        }
+
+        const nilai = parseFloat(nilaiInput);
+        hasilDiv.classList.remove("hidden", "alert-warning", "alert-success");
+
+        if (nilai < 80) {
+            // Nilai masih di bawah 80 -> Arahkan ke Remedial 2
+            hasilDiv.classList.add("alert-box", "alert-warning");
+            hasilDiv.innerHTML = `
+                Nilai kamu <strong>${nilai}</strong> (masih di bawah 80).<br>
+                Silakan lanjut mengerjakan <strong>Remedial 2</strong> melalui tombol di bawah ini:<br><br>
+                <a href="${materiAktif.rem2}" class="btn btn-remedial" style="width: 100%; text-align: center;">Masuk ke Remedial 2 (${materiAktif.nama})</a>
+            `;
+        } else {
+            // Nilai sudah >= 80 -> Tuntas
+            hasilDiv.classList.add("alert-box", "alert-success");
+            hasilDiv.innerHTML = `
+                Selamat! Nilai kamu <strong>${nilai}</strong> sudah mencapai KKM (≥ 80).<br>
+                Kamu tidak perlu mengikuti Remedial 2. Kamu bisa lanjut ke menu <strong>Pengayaan</strong>:<br><br>
+                <a href="${materiAktif.pengayaan}" class="btn btn-pengayaan" style="width: 100%; text-align: center;">Masuk ke Pengayaan (${materiAktif.nama})</a>
+            `;
+        }
+    }
+
+    function kembaliKeAwal() {
+        document.getElementById("step-pilihan").classList.add("hidden");
+        document.getElementById("step-remedial").classList.add("hidden");
+        document.getElementById("step-materi").classList.remove("hidden");
+        document.getElementById("subtitle").innerText = "Silakan pilih materi pembelajaran di bawah ini";
+    }
+
+    function kembaliKePilihan() {
+        document.getElementById("step-remedial").classList.add("hidden");
+        document.getElementById("step-pilihan").classList.remove("hidden");
+        document.getElementById("subtitle").innerText = "Pilih jenis kegiatan belajar";
+    }
+</script>
+
+</body>
+</html>
